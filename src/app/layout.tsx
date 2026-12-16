@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { headers } from 'next/headers';
 
 import './globals.css';
 import 'sweetalert2/dist/sweetalert2.min.css';
@@ -22,10 +23,41 @@ export async function generateMetadata(): Promise<Metadata> {
     siteName = config.SiteConfig.SiteName;
   }
 
+  // 分享预览图（LINE / Telegram / FB 等）需要绝对网址
+  const h = headers();
+  const host = h.get('x-forwarded-host') || h.get('host') || 'localhost:3000';
+  const proto =
+    h.get('x-forwarded-proto') ||
+    (host.startsWith('localhost') ? 'http' : 'https');
+  const baseUrl = `${proto}://${host}`;
+  const description = '影视聚合';
+
   return {
+    metadataBase: new URL(baseUrl),
     title: siteName,
-    description: '影视聚合',
+    description,
     manifest: '/manifest.json',
+    openGraph: {
+      type: 'website',
+      siteName,
+      title: siteName,
+      description,
+      url: baseUrl,
+      images: [
+        {
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: siteName,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: siteName,
+      description,
+      images: ['/og-image.jpg'],
+    },
   };
 }
 

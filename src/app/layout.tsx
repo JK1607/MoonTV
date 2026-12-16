@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = (
     process.env.SITE_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    'https://moontv-96u.pages.dev'
+    'https://moontv-byg.pages.dev'
   ).replace(/\/+$/, '');
   const description = '影视聚合';
 

@@ -1,61 +1,50 @@
-import { NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 
 export const runtime = 'edge';
 
-// OrionTV 兼容接口
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const imageUrl = searchParams.get('url');
+/**
+ * 内置图片代理：/api/image-proxy?url=<图片地址>
+ * 片源图床常拦截外站 Referer 或在部分网络下无法直连，经由本站转发可避免封面空白。
+ * 受 middleware 登录校验保护，只转发图片内容。
+ */
+export async function GET(request: NextRequest) {
+  const target = request.nextUrl.searchParams.get('url');
+  if (!target) {
+    return new Response('Missing url', { status: 400 });
+  }
 
-  if (!imageUrl) {
-    return NextResponse.json({ error: 'Missing image URL' }, { status: 400 });
+  let targetUrl: URL;
+  try {
+    targetUrl = new URL(target);
+  } catch {
+    return new Response('Invalid url', { status: 400 });
+  }
+  if (targetUrl.protocol !== 'http:' && targetUrl.protocol !== 'https:') {
+    return new Response('Invalid protocol', { status: 400 });
   }
 
   try {
-    const imageResponse = await fetch(imageUrl, {
+    const upstream = await fetch(targetUrl.toString(), {
       headers: {
-        Referer: 'https://movie.douban.com/',
         'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
       },
     });
 
-    if (!imageResponse.ok) {
-      return NextResponse.json(
-        { error: imageResponse.statusText },
-        { status: imageResponse.status }
-      );
+    const contentType = upstream.headers.get('content-type') || '';
+    if (!upstream.ok || !contentType.startsWith('image/')) {
+      return new Response('Upstream error', { status: 502 });
     }
 
-    const contentType = imageResponse.headers.get('content-type');
-
-    if (!imageResponse.body) {
-      return NextResponse.json(
-        { error: 'Image response has no body' },
-        { status: 500 }
-      );
-    }
-
-    // 创建响应头
-    const headers = new Headers();
-    if (contentType) {
-      headers.set('Content-Type', contentType);
-    }
-
-    // 设置缓存头（可选）
-    headers.set('Cache-Control', 'public, max-age=15720000, s-maxage=15720000'); // 缓存半年
-    headers.set('CDN-Cache-Control', 'public, s-maxage=15720000');
-    headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=15720000');
-
-    // 直接返回图片流
-    return new Response(imageResponse.body, {
+    return new Response(upstream.body, {
       status: 200,
-      headers,
+      headers: {
+        'Content-Type': contentType,
+        'Cache-Control': 'public, max-age=604800, s-maxage=604800',
+      },
     });
-  } catch (error) {
-    return NextResponse.json(
-      { error: 'Error fetching image' },
-      { status: 500 }
-    );
+  } catch {
+    return new Response('Fetch failed', { status: 502 });
   }
 }

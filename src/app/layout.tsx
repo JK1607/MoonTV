@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
-import { headers } from 'next/headers';
 
 import './globals.css';
 import 'sweetalert2/dist/sweetalert2.min.css';
@@ -24,12 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   // 分享预览图（LINE / Telegram / FB 等）需要绝对网址
-  const h = headers();
-  const host = h.get('x-forwarded-host') || h.get('host') || 'localhost:3000';
-  const proto =
-    h.get('x-forwarded-proto') ||
-    (host.startsWith('localhost') ? 'http' : 'https');
-  const baseUrl = `${proto}://${host}`;
+  // 不用 headers()，避免页面变成动态渲染导致 Cloudflare Pages 构建失败
+  const baseUrl = (
+    process.env.SITE_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    'https://moontv-96u.pages.dev'
+  ).replace(/\/+$/, '');
   const description = '影视聚合';
 
   return {

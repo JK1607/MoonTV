@@ -23,14 +23,18 @@ export async function GET(request: NextRequest) {
     return new Response('Invalid protocol', { status: 400 });
   }
 
+  const headers: Record<string, string> = {
+    'User-Agent':
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+    Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+  };
+  // 豆瓣图片无 Referer 返回 418，外站 Referer 返回 403，需带豆瓣自身 Referer
+  if (targetUrl.hostname.endsWith('doubanio.com')) {
+    headers.Referer = 'https://movie.douban.com/';
+  }
+
   try {
-    const upstream = await fetch(targetUrl.toString(), {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
-        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
-      },
-    });
+    const upstream = await fetch(targetUrl.toString(), { headers });
 
     const contentType = upstream.headers.get('content-type') || '';
     if (!upstream.ok || !contentType.startsWith('image/')) {

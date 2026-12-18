@@ -7,6 +7,7 @@ import 'sweetalert2/dist/sweetalert2.min.css';
 import { getConfig } from '@/lib/config';
 
 import { SiteProvider } from '../components/SiteProvider';
+import TaiwanChineseConverter from '../components/TaiwanChineseConverter';
 import { ThemeProvider } from '../components/ThemeProvider';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -94,7 +95,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang='zh-CN' suppressHydrationWarning>
+    <html lang='zh-TW' suppressHydrationWarning>
       <head>
         {/* 将配置序列化后直接写入脚本，浏览器端可通过 window.RUNTIME_CONFIG 获取 */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
@@ -116,6 +117,8 @@ export default async function RootLayout({
           <SiteProvider siteName={siteName} announcement={announcement}>
             {children}
           </SiteProvider>
+          {/* 画面文字转成台湾正体＋台湾用词 */}
+          <TaiwanChineseConverter />
         </ThemeProvider>
       </body>
     </html>

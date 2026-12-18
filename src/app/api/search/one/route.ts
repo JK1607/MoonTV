@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { toSimplifiedQuery } from '@/lib/chinese';
 import { getAvailableApiSites, getCacheTime } from '@/lib/config';
 import { searchFromApi } from '@/lib/downstream';
 
@@ -8,7 +9,9 @@ export const runtime = 'edge';
 // OrionTV 兼容接口
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const query = searchParams.get('q');
+  const rawQuery = searchParams.get('q');
+  // 繁體搜尋字轉成簡體，才搜得到簡體片名
+  const query = rawQuery ? await toSimplifiedQuery(rawQuery) : rawQuery;
   const resourceId = searchParams.get('resourceId');
 
   if (!query || !resourceId) {

@@ -24,6 +24,9 @@ function SearchPageClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
+  // 后端实际使用的搜索词（繁体会被转成简体），用来和简体片名比对
+  const [matchQuery, setMatchQuery] = useState('');
+  const effectiveQuery = (matchQuery || searchQuery).trim();
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
@@ -59,10 +62,10 @@ function SearchPageClient() {
       // 优先排序：标题与搜索词完全一致的排在前面
       const aExactMatch = a[1][0].title
         .replaceAll(' ', '')
-        .includes(searchQuery.trim().replaceAll(' ', ''));
+        .includes(effectiveQuery.replaceAll(' ', ''));
       const bExactMatch = b[1][0].title
         .replaceAll(' ', '')
-        .includes(searchQuery.trim().replaceAll(' ', ''));
+        .includes(effectiveQuery.replaceAll(' ', ''));
 
       if (aExactMatch && !bExactMatch) return -1;
       if (!aExactMatch && bExactMatch) return 1;
@@ -87,7 +90,7 @@ function SearchPageClient() {
         }
       }
     });
-  }, [searchResults]);
+  }, [searchResults, effectiveQuery]);
 
   useEffect(() => {
     // 无搜索参数时聚焦搜索框
@@ -128,11 +131,14 @@ function SearchPageClient() {
         `/api/search?q=${encodeURIComponent(query.trim())}`
       );
       const data = await response.json();
+      // 后端会把繁体搜索词转成简体（data.query），用它比对完全一致的标题
+      const backendQuery = (data.query || query).trim();
+      setMatchQuery(backendQuery);
       setSearchResults(
         data.results.sort((a: SearchResult, b: SearchResult) => {
           // 优先排序：标题与搜索词完全一致的排在前面
-          const aExactMatch = a.title === query.trim();
-          const bExactMatch = b.title === query.trim();
+          const aExactMatch = a.title === backendQuery;
+          const bExactMatch = b.title === backendQuery;
 
           if (aExactMatch && !bExactMatch) return -1;
           if (!aExactMatch && bExactMatch) return 1;
@@ -245,8 +251,8 @@ function SearchPageClient() {
                             from='search'
                             items={group}
                             query={
-                              searchQuery.trim() !== group[0].title
-                                ? searchQuery.trim()
+                              effectiveQuery !== group[0].title
+                                ? effectiveQuery
                                 : ''
                             }
                           />
@@ -267,9 +273,7 @@ function SearchPageClient() {
                           source_name={item.source_name}
                           douban_id={item.douban_id?.toString()}
                           query={
-                            searchQuery.trim() !== item.title
-                              ? searchQuery.trim()
-                              : ''
+                            effectiveQuery !== item.title ? effectiveQuery : ''
                           }
                           year={item.year}
                           from='search'

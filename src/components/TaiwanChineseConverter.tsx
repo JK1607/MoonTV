@@ -30,6 +30,12 @@ const SKIP_TAGS = new Set([
 const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
 const ATTR_SELECTOR = '[placeholder],[title],[aria-label],[alt]';
 
+/**
+ * 詞庫把「面人」一律當成麵粉的「麵人」，臉的「面」要改回來。
+ * 例如：泥麵人 → 泥面人；真正麵粉做的「捏麵人」不受影響。
+ */
+const FACE_NOT_NOODLE = /([泥黑白無鬼])麵人/g;
+
 function isSkipped(node: Node | null): boolean {
   for (let el = node; el && el.nodeType === 1; el = el.parentNode) {
     const e = el as HTMLElement;
@@ -59,7 +65,7 @@ export default function TaiwanChineseConverter() {
           if (hit !== undefined) return hit;
           let v: string;
           try {
-            v = convert(s);
+            v = convert(s).replace(FACE_NOT_NOODLE, '$1面人');
           } catch {
             v = s;
           }

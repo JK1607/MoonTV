@@ -272,7 +272,7 @@ export default function VideoCard({
       role='link'
       tabIndex={0}
       aria-label={actualTitle}
-      className='group relative w-full rounded-xl bg-transparent cursor-pointer hover:z-[500]'
+      className='depth-card group relative w-full rounded-xl bg-transparent cursor-pointer hover:z-[500]'
       onClick={handleClick}
       onKeyDown={(e) => {
         // 遙控器確認鍵：只處理焦點在卡片本身的情況，不攔截卡片內的按鈕
@@ -280,7 +280,7 @@ export default function VideoCard({
       }}
     >
       {/* 海报容器 */}
-      <div className='relative aspect-[2/3] overflow-hidden rounded-xl bg-gray-200 ring-1 ring-black/5 transition-shadow duration-300 group-hover:ring-2 group-hover:ring-brand-400 dark:bg-gray-800 dark:ring-white/10 dark:group-hover:ring-brand-400'>
+      <div className='depth-poster relative aspect-[2/3] overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800'>
         {/* 骨架屏 */}
         {!isLoading && <ImagePlaceholder aspectRatio='aspect-[2/3]' />}
         {/* 图片 */}
@@ -374,9 +374,9 @@ export default function VideoCard({
       )}
 
       {/* 标题与来源 */}
-      <div className='mt-2.5 text-left'>
+      <div className='mt-3 text-left'>
         <div className='relative'>
-          <span className='block text-sm font-medium truncate text-gray-800 dark:text-gray-200 transition-colors duration-300 ease-in-out group-hover:text-brand-600 dark:group-hover:text-brand-400 peer'>
+          <span className='block text-sm font-medium truncate text-gray-800 dark:text-gray-200 transition-colors duration-300 ease-in-out group-hover:text-brand-600 dark:group-hover:text-brand-400 group-focus-visible:text-brand-600 dark:group-focus-visible:text-brand-400 peer'>
             {actualTitle}
           </span>
           {/* 自定义 tooltip */}

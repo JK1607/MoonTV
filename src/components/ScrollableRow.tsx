@@ -102,7 +102,7 @@ export default function ScrollableRow({
     >
       <div
         ref={containerRef}
-        className='flex space-x-6 overflow-x-auto scrollbar-hide py-1.5 sm:py-2 pb-6 px-1.5 -mx-1.5'
+        className='flex space-x-6 overflow-x-auto scrollbar-hide pt-3 pb-8 px-4 -mx-4'
         onScroll={checkScroll}
       >
         {children}

@@ -217,12 +217,12 @@ const DoubanSelector: React.FC<DoubanSelectorProps> = ({
     return (
       <div
         ref={containerRef}
-        className='relative inline-flex bg-gray-200 rounded-full p-0.5 sm:p-1 dark:bg-gray-800'
+        className='depth-well relative inline-flex bg-gray-200 rounded-full p-0.5 sm:p-1 dark:bg-gray-800'
       >
         {/* 滑动的白色背景指示器 */}
         {indicatorStyle.width > 0 && (
           <div
-            className='absolute top-0.5 bottom-0.5 sm:top-1 sm:bottom-1 bg-white dark:bg-brand-400 rounded-full transition-all duration-300 ease-out'
+            className='depth-thumb absolute top-0.5 bottom-0.5 sm:top-1 sm:bottom-1 bg-white dark:bg-brand-400 rounded-full transition-all duration-300 ease-out'
             style={{
               left: `${indicatorStyle.left}px`,
               width: `${indicatorStyle.width}px`,

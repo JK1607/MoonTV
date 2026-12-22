@@ -111,7 +111,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${inter.className} ${wordmark.variable} min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-200`}
+        className={`${inter.className} ${wordmark.variable} depth-page min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-200`}
       >
         <ThemeProvider
           attribute='class'

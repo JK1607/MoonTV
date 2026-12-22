@@ -157,7 +157,7 @@ function LoginPageClient() {
                 disabled={
                   !password || loading || (shouldAskUsername && !username)
                 }
-                className='flex-1 inline-flex justify-center rounded-xl bg-brand-400 py-3.5 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-300 disabled:cursor-not-allowed disabled:opacity-50'
+                className='flex-1 inline-flex justify-center rounded-xl depth-gold bg-brand-400 py-3.5 text-base font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-50'
               >
                 {loading ? '登录中...' : '登录'}
               </button>
@@ -168,7 +168,7 @@ function LoginPageClient() {
               disabled={
                 !password || loading || (shouldAskUsername && !username)
               }
-              className='inline-flex w-full justify-center rounded-xl bg-brand-400 py-3.5 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-300 disabled:cursor-not-allowed disabled:opacity-50'
+              className='inline-flex w-full justify-center rounded-xl depth-gold bg-brand-400 py-3.5 text-base font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-50'
             >
               {loading ? '登录中...' : '登录'}
             </button>

@@ -145,7 +145,7 @@ const Sidebar = ({ onToggle, activePath = '/' }: SidebarProps) => {
       <div className='hidden md:flex'>
         <aside
           data-sidebar
-          className={`fixed top-0 left-0 h-screen bg-white transition-all duration-300 border-r border-gray-200 z-10 dark:bg-gray-900 dark:border-gray-800 ${
+          className={`fixed top-0 left-0 depth-panel h-screen bg-white transition-all duration-300 border-r border-gray-200 z-10 dark:bg-gray-900 dark:border-gray-800 ${
             isCollapsed ? 'w-16' : 'w-60'
           }`}
         >
@@ -176,7 +176,7 @@ const Sidebar = ({ onToggle, activePath = '/' }: SidebarProps) => {
                 href='/'
                 onClick={() => setActive('/')}
                 data-active={active === '/'}
-                className={`group flex items-center rounded-md px-2 py-2 pl-4 text-[15px] font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 data-[active=true]:bg-brand-100 data-[active=true]:text-brand-700 transition-colors duration-200 min-h-[44px] dark:text-gray-400 dark:hover:bg-gray-800/60 dark:hover:text-white dark:data-[active=true]:bg-gray-800 dark:data-[active=true]:text-brand-400 ${
+                className={`depth-active group flex items-center rounded-md px-2 py-2 pl-4 text-[15px] font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 data-[active=true]:bg-brand-100 data-[active=true]:text-brand-700 transition-colors duration-200 min-h-[44px] dark:text-gray-400 dark:hover:bg-gray-800/60 dark:hover:text-white dark:data-[active=true]:bg-gray-800 dark:data-[active=true]:text-brand-400 ${
                   isCollapsed ? 'w-full max-w-none mx-0' : 'mx-0'
                 } gap-3 justify-start`}
               >
@@ -197,7 +197,7 @@ const Sidebar = ({ onToggle, activePath = '/' }: SidebarProps) => {
                   setActive('/search');
                 }}
                 data-active={active === '/search'}
-                className={`group flex items-center rounded-md px-2 py-2 pl-4 text-[15px] font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 data-[active=true]:bg-brand-100 data-[active=true]:text-brand-700 transition-colors duration-200 min-h-[44px] dark:text-gray-400 dark:hover:bg-gray-800/60 dark:hover:text-white dark:data-[active=true]:bg-gray-800 dark:data-[active=true]:text-brand-400 ${
+                className={`depth-active group flex items-center rounded-md px-2 py-2 pl-4 text-[15px] font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 data-[active=true]:bg-brand-100 data-[active=true]:text-brand-700 transition-colors duration-200 min-h-[44px] dark:text-gray-400 dark:hover:bg-gray-800/60 dark:hover:text-white dark:data-[active=true]:bg-gray-800 dark:data-[active=true]:text-brand-400 ${
                   isCollapsed ? 'w-full max-w-none mx-0' : 'mx-0'
                 } gap-3 justify-start`}
               >
@@ -237,7 +237,7 @@ const Sidebar = ({ onToggle, activePath = '/' }: SidebarProps) => {
                       href={item.href}
                       onClick={() => setActive(item.href)}
                       data-active={isActive}
-                      className={`group flex items-center rounded-md px-2 py-2 pl-4 text-[15px] font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 data-[active=true]:bg-brand-100 data-[active=true]:text-brand-700 transition-colors duration-200 min-h-[44px] dark:text-gray-400 dark:hover:bg-gray-800/60 dark:hover:text-white dark:data-[active=true]:bg-gray-800 dark:data-[active=true]:text-brand-400 ${
+                      className={`depth-active group flex items-center rounded-md px-2 py-2 pl-4 text-[15px] font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 data-[active=true]:bg-brand-100 data-[active=true]:text-brand-700 transition-colors duration-200 min-h-[44px] dark:text-gray-400 dark:hover:bg-gray-800/60 dark:hover:text-white dark:data-[active=true]:bg-gray-800 dark:data-[active=true]:text-brand-400 ${
                         isCollapsed ? 'w-full max-w-none mx-0' : 'mx-0'
                       } gap-3 justify-start`}
                     >

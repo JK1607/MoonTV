@@ -311,7 +311,7 @@ function HomeClient() {
             showAnnouncement ? '' : 'opacity-0 pointer-events-none'
           }`}
         >
-          <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-900 dark:ring-1 dark:ring-white/10'>
+          <div className='w-full max-w-md depth-panel rounded-2xl bg-white p-6 dark:bg-gray-900'>
             <div className='flex justify-between items-start mb-4'>
               <h3 className='text-xl font-bold tracking-tight text-gray-900 dark:text-white'>
                 提示
@@ -329,7 +329,7 @@ function HomeClient() {
             </div>
             <button
               onClick={() => handleCloseAnnouncement(announcement)}
-              className='w-full rounded-lg bg-brand-400 px-4 py-3 font-semibold text-ink transition-colors duration-200 hover:bg-brand-300'
+              className='depth-gold w-full rounded-lg bg-brand-400 px-4 py-3 font-semibold text-ink'
             >
               我知道了
             </button>

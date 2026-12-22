@@ -49,6 +49,129 @@ html:not(.dark) :where(a, button, [role='link'], [tabindex]):focus-visible {
   }
 }
 
+/* 立体感：只用渐层与阴影，不用 backdrop-filter，电视盒也跑得动 */
+@layer components {
+  /* 页面底光：上方微亮，往下沉入黑色 */
+  .depth-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .dark .depth-page::before,
+  .dark.depth-page::before {
+    background: radial-gradient(
+      120% 75% at 55% -12%,
+      #2a2a30 0%,
+      #161619 42%,
+      #0a0a0b 100%
+    );
+  }
+
+  /* 浮起的面板 */
+  .depth-panel {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .depth-panel {
+    background-image: linear-gradient(180deg, #212126 0%, #131316 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 2px 4px rgba(0, 0, 0, 0.5), 0 20px 48px rgba(0, 0, 0, 0.6);
+  }
+
+  /* 凹下去的槽：输入框、切换列 */
+  .depth-well {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  .dark .depth-well {
+    background-color: #0c0c0e;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75),
+      0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  /* 浮在槽里的滑块 */
+  .depth-thumb {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  }
+
+  .depth-gold,
+  .dark .depth-thumb {
+    background-image: linear-gradient(
+      180deg,
+      #f3d99c 0%,
+      #e3be74 45%,
+      #c99f4e 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(90, 62, 16, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .depth-gold {
+    transition: filter 0.2s ease, transform 0.1s ease;
+  }
+
+  .depth-gold:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+
+  .depth-gold:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /* 选单选中项 */
+  .dark .depth-active[data-active='true'] {
+    background-image: linear-gradient(180deg, #2e2e34 0%, #212126 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 海报：平时浮起，选到时再抬高 */
+  .depth-poster {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 8px 18px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  }
+
+  .dark .depth-poster {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 12px 22px rgba(0, 0, 0, 0.6);
+  }
+
+  /* 海报边缘的受光面 */
+  .depth-poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+      inset 0 -28px 28px -20px rgba(0, 0, 0, 0.5);
+  }
+
+  /* 焦点框画在海报上，避免和卡片外框叠成两层 */
+  .depth-card:focus-visible {
+    outline: none;
+  }
+
+  .group:hover > .depth-poster,
+  .group:focus-visible > .depth-poster {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 2px #e3be74, 0 4px 8px rgba(0, 0, 0, 0.4),
+      0 20px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  .group:focus-visible > .depth-poster {
+    box-shadow: 0 0 0 4px #e3be74, 0 4px 8px rgba(0, 0, 0, 0.4),
+      0 20px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  html:not(.dark) .group:focus-visible > .depth-poster {
+    box-shadow: 0 0 0 4px #84601c, 0 20px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
 /* 自定义滚动条样式 */
 ::-webkit-scrollbar {
   width: 8px;

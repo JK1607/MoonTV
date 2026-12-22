@@ -29,17 +29,24 @@ body {
   color: rgb(var(--foreground-rgb));
 }
 
-html:not(.dark) body {
-  background: linear-gradient(
-    180deg,
-    #e6f3fb 0%,
-    #eaf3f7 18%,
-    #f7f7f3 38%,
-    #e9ecef 60%,
-    #dbe3ea 80%,
-    #d3dde6 100%
-  );
-  background-attachment: fixed;
+/* 遥控器 / 键盘焦点：全站统一的月光金外框 */
+:where(a, button, [role='link'], [tabindex]):focus-visible {
+  outline: 3px solid #e3be74;
+  outline-offset: 3px;
+}
+
+html:not(.dark) :where(a, button, [role='link'], [tabindex]):focus-visible {
+  outline-color: #84601c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* 自定义滚动条样式 */

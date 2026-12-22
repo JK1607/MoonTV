@@ -102,7 +102,7 @@ export default function ScrollableRow({
     >
       <div
         ref={containerRef}
-        className='flex space-x-6 overflow-x-auto scrollbar-hide py-1 sm:py-2 pb-12 sm:pb-14 px-4 sm:px-6'
+        className='flex space-x-6 overflow-x-auto scrollbar-hide py-1.5 sm:py-2 pb-6 px-1.5 -mx-1.5'
         onScroll={checkScroll}
       >
         {children}
@@ -122,7 +122,7 @@ export default function ScrollableRow({
             style={{
               top: '40%',
               bottom: '60%',
-              left: '-4.5rem',
+              left: '-1.5rem',
               pointerEvents: 'auto',
             }}
           >
@@ -151,7 +151,7 @@ export default function ScrollableRow({
             style={{
               top: '40%',
               bottom: '60%',
-              right: '-4.5rem',
+              right: '-1.5rem',
               pointerEvents: 'auto',
             }}
           >

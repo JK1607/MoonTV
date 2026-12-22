@@ -269,11 +269,18 @@ export default function VideoCard({
 
   return (
     <div
-      className='group relative w-full rounded-lg bg-transparent cursor-pointer transition-all duration-300 ease-in-out hover:scale-[1.05] hover:z-[500]'
+      role='link'
+      tabIndex={0}
+      aria-label={actualTitle}
+      className='group relative w-full rounded-xl bg-transparent cursor-pointer hover:z-[500]'
       onClick={handleClick}
+      onKeyDown={(e) => {
+        // 遙控器確認鍵：只處理焦點在卡片本身的情況，不攔截卡片內的按鈕
+        if (e.key === 'Enter' && e.target === e.currentTarget) handleClick();
+      }}
     >
       {/* 海报容器 */}
-      <div className='relative aspect-[2/3] overflow-hidden rounded-lg'>
+      <div className='relative aspect-[2/3] overflow-hidden rounded-xl bg-gray-200 ring-1 ring-black/5 transition-shadow duration-300 group-hover:ring-2 group-hover:ring-brand-400 dark:bg-gray-800 dark:ring-white/10 dark:group-hover:ring-brand-400'>
         {/* 骨架屏 */}
         {!isLoading && <ImagePlaceholder aspectRatio='aspect-[2/3]' />}
         {/* 图片 */}
@@ -281,7 +288,7 @@ export default function VideoCard({
           src={processImageUrl(actualPoster)}
           alt={actualTitle}
           fill
-          className='object-cover'
+          className='object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]'
           referrerPolicy='no-referrer'
           onLoadingComplete={() => setIsLoading(true)}
         />
@@ -295,7 +302,7 @@ export default function VideoCard({
             <PlayCircleIcon
               size={50}
               strokeWidth={0.8}
-              className='text-white fill-transparent transition-all duration-300 ease-out hover:fill-green-500 hover:scale-[1.1]'
+              className='text-white fill-transparent transition-all duration-300 ease-out hover:fill-brand-400/80 hover:scale-[1.1]'
             />
           </div>
         )}
@@ -307,7 +314,7 @@ export default function VideoCard({
               <CheckCircle
                 onClick={handleDeleteRecord}
                 size={20}
-                className='text-white transition-all duration-300 ease-out hover:stroke-green-500 hover:scale-[1.1]'
+                className='text-white transition-all duration-300 ease-out hover:stroke-brand-400 hover:scale-[1.1]'
               />
             )}
             {config.showHeart && (
@@ -326,13 +333,13 @@ export default function VideoCard({
 
         {/* 徽章 */}
         {config.showRating && rate && (
-          <div className='absolute top-2 right-2 bg-pink-500 text-white text-xs font-bold w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-all duration-300 ease-out group-hover:scale-110'>
+          <div className='absolute top-2 right-2 rounded-md bg-ink/85 px-1.5 py-0.5 text-xs font-bold tabular-nums text-brand-400'>
             {rate}
           </div>
         )}
 
         {actualEpisodes && actualEpisodes > 1 && (
-          <div className='absolute top-2 right-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow-md transition-all duration-300 ease-out group-hover:scale-110'>
+          <div className='absolute top-2 right-2 rounded-md bg-ink/85 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-white'>
             {currentEpisode
               ? `${currentEpisode}/${actualEpisodes}`
               : actualEpisodes}
@@ -345,10 +352,11 @@ export default function VideoCard({
             href={`https://movie.douban.com/subject/${actualDoubanId}`}
             target='_blank'
             rel='noopener noreferrer'
+            tabIndex={-1} // 平常隱藏，不讓遙控器焦點停在看不見的連結上
             onClick={(e) => e.stopPropagation()}
             className='absolute top-2 left-2 opacity-0 -translate-x-2 transition-all duration-300 ease-in-out delay-100 group-hover:opacity-100 group-hover:translate-x-0'
           >
-            <div className='bg-green-500 text-white text-xs font-bold w-7 h-7 rounded-full flex items-center justify-center shadow-md hover:bg-green-600 hover:scale-[1.1] transition-all duration-300 ease-out'>
+            <div className='bg-ink/85 text-white w-7 h-7 rounded-md flex items-center justify-center hover:text-brand-400 transition-colors duration-200'>
               <Link size={16} />
             </div>
           </a>
@@ -357,18 +365,18 @@ export default function VideoCard({
 
       {/* 进度条 */}
       {config.showProgress && progress !== undefined && (
-        <div className='mt-1 h-1 w-full bg-gray-200 rounded-full overflow-hidden'>
+        <div className='mt-2 h-1 w-full bg-gray-200 rounded-full overflow-hidden dark:bg-gray-800'>
           <div
-            className='h-full bg-green-500 transition-all duration-500 ease-out'
+            className='h-full bg-brand-500 dark:bg-brand-400 transition-all duration-500 ease-out'
             style={{ width: `${progress}%` }}
           />
         </div>
       )}
 
       {/* 标题与来源 */}
-      <div className='mt-2 text-center'>
+      <div className='mt-2.5 text-left'>
         <div className='relative'>
-          <span className='block text-sm font-semibold truncate text-gray-900 dark:text-gray-100 transition-colors duration-300 ease-in-out group-hover:text-green-600 dark:group-hover:text-green-400 peer'>
+          <span className='block text-sm font-medium truncate text-gray-800 dark:text-gray-200 transition-colors duration-300 ease-in-out group-hover:text-brand-600 dark:group-hover:text-brand-400 peer'>
             {actualTitle}
           </span>
           {/* 自定义 tooltip */}
@@ -379,7 +387,7 @@ export default function VideoCard({
         </div>
         {config.showSourceName && source_name && (
           <span className='block text-xs text-gray-500 dark:text-gray-400 mt-1'>
-            <span className='inline-block border rounded px-2 py-0.5 border-gray-500/60 dark:border-gray-400/60 transition-all duration-300 ease-in-out group-hover:border-green-500/60 group-hover:text-green-600 dark:group-hover:text-green-400'>
+            <span className='inline-block max-w-full truncate'>
               {source_name}
             </span>
           </span>

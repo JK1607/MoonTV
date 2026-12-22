@@ -17,8 +17,37 @@ const config: Config = {
       },
       fontFamily: {
         primary: ['Inter', ...defaultTheme.fontFamily.sans],
+        wordmark: ['var(--font-wordmark)', ...defaultTheme.fontFamily.sans],
       },
       colors: {
+        // 月光金：全站唯一的強調色
+        brand: {
+          50: '#fbf6ea',
+          100: '#f5e9cd',
+          200: '#efdba9',
+          300: '#ebcf8f',
+          400: '#e3be74',
+          500: '#cfa655',
+          600: '#84601c',
+          700: '#6a4c14',
+          800: '#4f390f',
+          900: '#36270a',
+        },
+        // 中性灰階，深色端接近純黑
+        gray: {
+          50: '#f7f7f8',
+          100: '#ededef',
+          200: '#dedee2',
+          300: '#c6c6cc',
+          400: '#a0a0a8',
+          500: '#6b6b74',
+          600: '#505058',
+          700: '#35353b',
+          800: '#1f1f23',
+          900: '#131316',
+          950: '#0a0a0b',
+        },
+        ink: '#121214',
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',

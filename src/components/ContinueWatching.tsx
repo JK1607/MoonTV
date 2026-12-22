@@ -86,9 +86,9 @@ export default function ContinueWatching({ className }: ContinueWatchingProps) {
   };
 
   return (
-    <section className={`mb-8 ${className || ''}`}>
+    <section className={`mb-6 sm:mb-10 ${className || ''}`}>
       <div className='mb-4 flex items-center justify-between'>
-        <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
+        <h2 className='text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white'>
           继续观看
         </h2>
         {!loading && playRecords.length > 0 && (
